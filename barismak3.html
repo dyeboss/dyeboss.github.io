@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barışalım mı?</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #ffe0ec;
+      text-align: center;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #d63384;
+      margin-top: 100px;
+    }
+
+    .buttons {
+      margin-top: 50px;
+      position: relative;
+      height: 100px;
+    }
+
+    button {
+      font-size: 1.5rem;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #28a745;
+      color: white;
+      left: 25%;
+    }
+
+    #noBtn {
+      background-color: #dc3545;
+      color: white;
+      right: 25%;
+    }
+
+    .heart {
+      width: 30px;
+      height: 30px;
+      position: absolute;
+      animation: floatUp 3s linear infinite;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes bgPulse {
+      0%, 100% { background-color: #ffe0ec; }
+      50% { background-color: #ffd1eb; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Barışalım mı birtanem? 💖</h1>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="loveRain()">Evet</button>
+    <button id="noBtn" onmouseover="moveButton()">Hayır</button>
+  </div>
+
+  <audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3"></audio>
+
+  <script>
+    function moveButton() {
+      const btn = document.getElementById('noBtn');
+      const randTop = Math.floor(Math.random() * 80);
+      const randLeft = Math.floor(Math.random() * 80);
+      btn.style.top = randTop + "%";
+      btn.style.left = randLeft + "%";
+    }
+
+    function loveRain() {
+      document.body.style.animation = "bgPulse 3s infinite";
+
+      const audio = document.getElementById('bgMusic');
+      audio.play();
+
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        heart.innerHTML = "💖";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+
+      alert('Bende tam bunu istiyordum 😍');
+    }
+  </script>
+
+</body>
+</html>
